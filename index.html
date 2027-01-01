@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Noxis Bot — Asisten WhatsApp Otomatis & RPG</title>
   <meta name="description" content="Panduan penggunaan, daftar 32 kategori fitur, serta aktivasi otomatis Premium & VIP Noxis WhatsApp Bot via QRIS." />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+    onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';"></script>
   <style>
     :root {
       --bg: #07090f;
@@ -102,7 +103,6 @@
     .feat-list { list-style: none; margin: 16px 0 24px; display: flex; flex-direction: column; gap: 9px; font-size: 0.92rem; color: #cbd5e1; }
     .feat-list li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
 
-    /* Modal QRIS */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
@@ -117,14 +117,20 @@
       background: rgba(255,255,255,0.06); color: #fff; font-size: 1rem; margin: 12px 0;
     }
     #qrcode {
-      background: #fff; padding: 14px; border-radius: 14px; display: inline-block; margin: 14px auto;
+      background: #fff; padding: 14px; border-radius: 14px; display: inline-flex;
+      align-items: center; justify-content: center; min-width: 248px; min-height: 248px; margin: 14px auto;
     }
+    #qrcode img, #qrcode canvas { display: block; max-width: 220px; max-height: 220px; }
     .amt-highlight {
       font-size: 1.65rem; font-weight: 800; color: var(--vip); letter-spacing: 0.5px; margin: 6px 0;
     }
     .warn-note {
       background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.35);
       color: #fde68a; font-size: 0.82rem; padding: 10px; border-radius: 10px; margin-top: 10px;
+    }
+    .payload-box {
+      margin-top: 10px; font-size: 0.75rem; color: var(--muted); word-break: break-all;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--card-border); border-radius: 10px; padding: 8px;
     }
     footer { border-top: 1px solid var(--card-border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 40px; }
   </style>
@@ -241,7 +247,6 @@
     </div>
   </section>
 
-  <!-- Modal Checkout QRIS -->
   <div class="modal-backdrop" id="checkoutModal">
     <div class="modal">
       <h3 id="modalTitle">Aktivasi Paket</h3>
@@ -261,7 +266,11 @@
         <div class="amt-highlight" id="payAmountText">Rp 0</div>
         <div style="font-size:0.82rem;color:var(--accent);" id="orderMetaText">ID: - | Sisa waktu: 15:00</div>
         <div class="warn-note">Transfer <b>tepat hingga 3 digit terakhir</b> agar sistem otomatis mengaktifkan akun WhatsApp kamu dalam beberapa detik.</div>
-        <button class="btn btn-glass" onclick="closeCheckout()" style="width:100%;justify-content:center;margin-top:14px;">Tutup</button>
+        <div class="payload-box" id="qrisPayloadBox"></div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button class="btn btn-glass" onclick="copyPayload()" style="flex:1;justify-content:center;">Salin QRIS</button>
+          <button class="btn btn-glass" onclick="closeCheckout()" style="flex:1;justify-content:center;">Tutup</button>
+        </div>
       </div>
 
       <div id="stepSuccess" style="display:none;padding:16px 0;">
@@ -333,6 +342,7 @@
     }).catch(() => {});
 
     let selectedPkg = null;
+    let lastPayload = "";
     let pollTimer = null;
     let countdownTimer = null;
 
@@ -352,6 +362,33 @@
       document.getElementById("checkoutModal").classList.remove("open");
     }
 
+    function renderQrisImage(payload) {
+      const qrBox = document.getElementById("qrcode");
+      qrBox.innerHTML = "";
+      if (typeof QRCode === "function") {
+        try {
+          new QRCode(qrBox, {
+            text: payload,
+            width: 220,
+            height: 220,
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          return;
+        } catch {}
+      }
+      const img = document.createElement("img");
+      img.width = 220;
+      img.height = 220;
+      img.alt = "QRIS";
+      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(payload);
+      qrBox.appendChild(img);
+    }
+
+    function copyPayload() {
+      if (!lastPayload) return;
+      navigator.clipboard?.writeText(lastPayload).then(() => alert("Payload QRIS disalin."));
+    }
+
     async function createOrder() {
       const phone = document.getElementById("waInput").value.trim();
       const btn = document.getElementById("btnCreateOrder");
@@ -368,14 +405,14 @@
         if (!data.ok) throw new Error(data.error || "Gagal membuat order");
 
         const ord = data.order;
+        lastPayload = ord.qrisPayload || "";
         document.getElementById("stepInput").style.display = "none";
         document.getElementById("stepQris").style.display = "block";
         document.getElementById("payAmountText").textContent = "Rp " + ord.amount.toLocaleString("id-ID");
+        document.getElementById("orderMetaText").textContent = `ID: ${ord.id} | Sisa waktu: 15:00`;
+        document.getElementById("qrisPayloadBox").textContent = lastPayload;
 
-        const qrBox = document.getElementById("qrcode");
-        qrBox.innerHTML = "";
-        new QRCode(qrBox, { text: ord.qrisPayload, width: 220, height: 220 });
-
+        renderQrisImage(lastPayload);
         startPolling(ord.id, ord.expiresAt);
       } catch (e) {
         alert(e.message);
@@ -389,7 +426,7 @@
       clearInterval(pollTimer);
       clearInterval(countdownTimer);
 
-      countdownTimer = setInterval(() => {
+      const updateTimer = () => {
         const left = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
         const m = String(Math.floor(left / 60)).padStart(2, "0");
         const s = String(left % 60).padStart(2, "0");
@@ -400,7 +437,10 @@
           alert("Waktu pembayaran habis. Silakan buat order baru.");
           closeCheckout();
         }
-      }, 1000);
+      };
+
+      updateTimer();
+      countdownTimer = setInterval(updateTimer, 1000);
 
       pollTimer = setInterval(async () => {
         try {
