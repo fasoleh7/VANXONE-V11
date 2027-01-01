@@ -6,13 +6,13 @@ global.ownername     = '× - vanXone </>'      // nama owner
 global.footer        = 'By × - vanXone </>'   // teks kaki di kartu & pesan
 
 // ---- Owner & prefix ----
-global.ownernumber   = '6285157082884'          // nomor owner utama (tanpa + / spasi) → tampil di .owner, dipakai .report, dll
+global.ownernumber   = '-'          // nomor owner utama (tanpa + / spasi) → tampil di .owner, dipakai .report, dll
 global.owner         = []                     // owner TAMBAHAN, mis. ['62812xxxxxxx'] (atau pakai .addowner / .claimowner)
 global.prefix        = '.'
 
 // ---- Login WhatsApp ----
 global.sessionName   = 'session'              // nama folder sesi login (jangan diubah kalau bot sudah login)
-global.pairingNumber = '6285157082884'                     // nomor WA bot untuk pairing code, mis. '628123456789' (kosong = ditanya di console, hanya kalau belum login)
+global.pairingNumber = '-'                     // nomor WA bot untuk pairing code, mis. '628123456789' (kosong = ditanya di console, hanya kalau belum login)
 global.pairingCode = ''             // kode pairing kustom: tepat 8 huruf/angka (A-Z, 0-9) → tampil VANN-XONE. Kosong/tidak valid = kode acak dari WhatsApp
 
 // ════════════════════════════════════════════════════════════════
@@ -25,8 +25,8 @@ global.stickerPack   = { packname: '× - vanXone </>', author: 'vanXone' }   // 
 
 // ---- Console (banner + log chat) ----
 global.consoleCreator = '× - vanXone </>'     // nama creator di banner console
-global.consoleWA      = '08138303751'         // nomor WhatsApp creator di banner console
-global.consoleTG      = 't.me/vanxoneaja'     // Telegram creator di banner console
+global.consoleWA      = '-'         // nomor WhatsApp creator di banner console
+global.consoleTG      = ''     // Telegram creator di banner console
 global.logChat        = true                  // true = semua chat masuk dicatat di console | false = mati
 
 // ════════════════════════════════════════════════════════════════
