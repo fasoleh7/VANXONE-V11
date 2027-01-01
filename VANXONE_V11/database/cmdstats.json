@@ -1,0 +1,31 @@
+{
+  "total": 10,
+  "cmds": {
+    "claimowner": 1,
+    "menu": 6,
+    "setmenu": 3
+  },
+  "users": {
+    "6285157082884": {
+      "n": 7,
+      "cmds": {
+        "claimowner": 1,
+        "menu": 3,
+        "setmenu": 3
+      }
+    },
+    "218437842403349": {
+      "n": 3,
+      "cmds": {
+        "menu": 3
+      }
+    }
+  },
+  "recent": {
+    "claimowner": "1",
+    "menu": "111111",
+    "setmenu": "111"
+  },
+  "errs": {},
+  "alerts": {}
+}

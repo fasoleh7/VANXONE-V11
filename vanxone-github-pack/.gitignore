@@ -1,0 +1,15 @@
+node_modules/
+.env
+*.log
+*.bak
+*.tmp
+session/
+sessions/
+auth_info*/
+baileys_store*/
+creds.json
+appstate*.json
+pre-key*.json
+sender-key*.json
+database/wa-profiles.json
+database/group-names.json

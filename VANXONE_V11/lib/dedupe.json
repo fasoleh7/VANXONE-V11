@@ -1,0 +1,201 @@
+{
+ "_note": "Daftar perintah dobel yang DIBUANG dari file pemuatnya (pemenang = file khusus per-perintah). Dibuat otomatis; tambah entri di sini bila ada cmd dobel baru.",
+ "files": {
+  "group/swgc.js": [
+   "statusgrup",
+   "swgc"
+  ],
+  "fun/social.js": [
+   "angka",
+   "pasanganku",
+   "quotebucin",
+   "sadboy",
+   "tembak",
+   "terima",
+   "tolak"
+  ],
+  "rpg/rpg-core.js": [
+   "bank",
+   "buy",
+   "claim",
+   "cook",
+   "craft",
+   "inv",
+   "makan",
+   "sell",
+   "shop"
+  ],
+  "image/imgfx2.js": [
+   "cyberpunk",
+   "meme"
+  ],
+  "audio/audiofx.js": [
+   "bass",
+   "echo",
+   "nightcore",
+   "pitch",
+   "reverb",
+   "robot",
+   "tovn",
+   "tremolo"
+  ],
+  "owner/swgc.js": [
+   "swgcall"
+  ],
+  "fun/cekan.js": [
+   "cekalay",
+   "cekbaper",
+   "cekbijak",
+   "cekbucin",
+   "cekcantik",
+   "cekcerewet",
+   "cekdermawan",
+   "cekgamer",
+   "cekganteng",
+   "cekhoki",
+   "cekimut",
+   "cekjenius",
+   "cekjomblo",
+   "cekkaya",
+   "cekkepo",
+   "cekkeren",
+   "ceklucu",
+   "cekngantuk",
+   "cekpelit",
+   "cekpemberani",
+   "cekpenakut",
+   "cekpintar",
+   "cekrajin",
+   "cekramah",
+   "cekromantis",
+   "ceksabar",
+   "ceksetia",
+   "ceksial",
+   "ceksombong",
+   "ceksultan",
+   "cekwibu"
+  ],
+  "fun/cekmeter.js": [
+   "cekiq",
+   "cekrezeki"
+  ],
+  "image/imgpreset.js": [
+   "cool"
+  ],
+  "channel/chaction.js": [
+   "chfollow",
+   "chmute",
+   "chunfollow",
+   "chunmute"
+  ],
+  "downloader/dl-extra.js": [
+   "aio2",
+   "bypass",
+   "douyin",
+   "douyindl",
+   "sfile",
+   "sfiledl",
+   "tiktoksearch",
+   "ttsearch"
+  ],
+  "downloader/ig.js": [
+   "ig",
+   "igdl",
+   "instagram"
+  ],
+  "downloader/spotifydl.js": [
+   "spotify"
+  ],
+  "downloader/tiktok.js": [
+   "tiktokdl"
+  ],
+  "game/boardgames.js": [
+   "kapal",
+   "othello"
+  ],
+  "game/puzzles.js": [
+   "sudoku"
+  ],
+  "owner/backup.js": [
+   "bf"
+  ],
+  "game/quiz.js": [
+   "family100",
+   "hint",
+   "nyerah",
+   "siapakahaku",
+   "susunkata",
+   "tebakanml",
+   "tebakbenda",
+   "tebakbuah",
+   "tebakgambar",
+   "tebakgame",
+   "tebakkimia",
+   "tebaklagu",
+   "tebaklirik",
+   "tebaklogo",
+   "tebakwarna"
+  ],
+  "group/group-extra.js": [
+   "antitagsw",
+   "antivirtex",
+   "intro",
+   "leavegc",
+   "setbye",
+   "setintro",
+   "setwelcome",
+   "tag"
+  ],
+  "image/colorkit.js": [
+   "kalender",
+   "warna"
+  ],
+  "owner/sewa.js": [
+   "addsewa",
+   "ceksewa",
+   "delsewa",
+   "listsewa",
+   "sewa",
+   "sewamode"
+  ],
+  "panel/autopanel.js": [
+   "belipanel",
+   "cekrenew",
+   "cekserver"
+  ],
+  "rpg/rpg-adventure.js": [
+   "bet",
+   "guild",
+   "hunt",
+   "quest"
+  ],
+  "tools/web-extra.js": [
+   "kbbi",
+   "lirik",
+   "lyrics",
+   "playstore"
+  ],
+  "image/imgfx.js": [
+   "blur"
+  ],
+  "tools/healthkit.js": [
+   "detak"
+  ],
+  "tools/devkit.js": [
+   "kontras"
+  ],
+  "tools/mathplus.js": [
+   "matriks"
+  ],
+  "tools/qrkit.js": [
+   "qr",
+   "qrcode",
+   "qrwa",
+   "qrwifi"
+  ],
+  "tools/smartkit.js": [
+   "jamdunia",
+   "ringkas"
+  ]
+ }
+}

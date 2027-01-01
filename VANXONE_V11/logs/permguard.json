@@ -1,0 +1,438 @@
+[
+  {
+    "file": "aiw3.js",
+    "command": "aiw3",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "beautyplus.js",
+    "command": "beautyplus",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "editimagegpt.js",
+    "command": "editimagegpt",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "editimagev2.js",
+    "command": "editimagev2",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "editimagev3.js",
+    "command": "editimagev3",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "editimagev4.js",
+    "command": "editimagev4",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "editimagev5.js",
+    "command": "editimagev5",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "iloveimg.js",
+    "command": "iloveimg",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "img2video-v2.js",
+    "command": "img2video-v2",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "nanobanana2.js",
+    "command": "nanobanana2",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "pixa-removebg.js",
+    "command": "pixa-removebg",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "recolor.js",
+    "command": "recolor",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "sharpify.js",
+    "command": "sharpify",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "sora2-video.js",
+    "command": "sora2-video",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "soravideo.js",
+    "command": "soravideo",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "sunomusic.js",
+    "command": "sunomusic",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "text2speech.js",
+    "command": "aitts",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "toqin.js",
+    "command": "toqin",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "txt2imgv2.js",
+    "command": "txt2imgv2",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "unwatermark.js",
+    "command": "unwatermark",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "voiceclone.js",
+    "command": "voiceclone",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "wink.js",
+    "command": "wink",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "antiklinkch.js",
+    "command": "antilinkch",
+    "added": [
+      "admin",
+      "botAdmin"
+    ]
+  },
+  {
+    "file": "delwarn.js",
+    "command": "delwarn",
+    "added": [
+      "admin",
+      "botAdmin",
+      "group"
+    ]
+  },
+  {
+    "file": "link.js",
+    "command": "grouplink",
+    "added": [
+      "botAdmin",
+      "group"
+    ]
+  },
+  {
+    "file": "security.js",
+    "command": "security",
+    "added": [
+      "admin",
+      "botAdmin",
+      "group"
+    ]
+  },
+  {
+    "file": "settings.js",
+    "command": "settings",
+    "added": [
+      "admin",
+      "botAdmin",
+      "group"
+    ]
+  },
+  {
+    "file": "add.js",
+    "command": "oadd",
+    "added": [
+      "botAdmin"
+    ]
+  },
+  {
+    "file": "addam.js",
+    "command": "addam",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "clearsesi.js",
+    "command": "delsesi",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "cmd-del.js",
+    "command": "delcmd",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "cmd-lock.js",
+    "command": "unlockcmd",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "cmd-set.js",
+    "command": "setcmd",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "delam.js",
+    "command": "delam",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "encjs.js",
+    "command": "encjs",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "listam.js",
+    "command": "listam",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "owner-fakemsg.js",
+    "command": "fakemsg",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "sitagrup.js",
+    "command": "sitagrup",
+    "added": [
+      "botAdmin"
+    ]
+  },
+  {
+    "file": "zelapi-nokos.js",
+    "command": "sms",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "dracinema.js",
+    "command": "dracinema",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "hurawatch_detail.js",
+    "command": "hurawatchdetail",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "hurawatch_home.js",
+    "command": "hurawatchhome",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "hurawatch_movies.js",
+    "command": "hurawatchmovies",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "hurawatch_search.js",
+    "command": "hurawatchsearch",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "hurawatch_tv.js",
+    "command": "hurawatchtv",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "moviebox_detail.js",
+    "command": "movieboxdetail",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "moviebox_filter.js",
+    "command": "movieboxfilter",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "moviebox_home.js",
+    "command": "movieboxhome",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "moviebox_ranking.js",
+    "command": "movieboxranking",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "moviebox_search.js",
+    "command": "movieboxsearch",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "moviebox_stream.js",
+    "command": "movieboxstream",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "moviebox_trending.js",
+    "command": "movieboxtrending",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "viu.js",
+    "command": "viu",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "ai-hyper.js",
+    "command": "aihyper",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "ambulk.js",
+    "command": "ambulk",
+    "added": [
+      "premium"
+    ]
+  },
+  {
+    "file": "pushch.js",
+    "command": "pushch",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "rusuhpanel.js",
+    "command": "rusuhpanel",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "spamapibottele.js",
+    "command": "spamapibottele",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "spamngl.js",
+    "command": "spamngl",
+    "added": [
+      "owner"
+    ]
+  },
+  {
+    "file": "spamotp.js",
+    "command": "spamotp",
+    "added": [
+      "owner",
+      "premium"
+    ]
+  },
+  {
+    "file": "tools-otpboom.js",
+    "command": "otpbomb",
+    "added": [
+      "premium"
+    ]
+  }
+]
