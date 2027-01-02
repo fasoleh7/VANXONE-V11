@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Noxis Bot — Asisten WhatsApp Otomatis & RPG</title>
-  <meta name="description" content="Panduan penggunaan, daftar 32 kategori fitur, serta aktivasi otomatis Premium & VIP Noxis WhatsApp Bot via QRIS." />
+  <meta name="description" content="Panduan penggunaan, daftar kategori fitur, serta aktivasi otomatis Premium & VIP Noxis WhatsApp Bot via QRIS." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
     onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';"></script>
   <style>
@@ -32,16 +32,22 @@
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
     nav {
       position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(16px); background: rgba(7, 9, 15, 0.78);
+      backdrop-filter: blur(16px); background: rgba(7, 9, 15, 0.84);
       border-bottom: 1px solid var(--card-border);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
     .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
-    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
+    .nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.86rem; }
+    .nav-pill {
+      padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--card-border); color: #cbd5e1; font-weight: 600;
+    }
+    .nav-pill.active { color: #93c5fd; border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.14); }
+    .nav-links { display: flex; gap: 14px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover, .nav-pill:hover { color: var(--text); }
 
-    .hero { padding: 64px 0 48px; text-align: center; }
+    .hero { padding: 60px 0 44px; text-align: center; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px;
@@ -53,7 +59,7 @@
     .hero p { max-width: 650px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 36px; }
     .btn {
-      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+      padding: 11px 20px; border-radius: 12px; font-weight: 600; font-size: 0.92rem;
       cursor: pointer; border: 1px solid var(--card-border); transition: 0.2s; display: inline-flex; align-items: center; gap: 8px;
     }
     .btn-primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; border: none; }
@@ -66,9 +72,9 @@
     .stat-val { font-size: 1.5rem; font-weight: 800; color: var(--text); }
     .stat-lbl { font-size: 0.82rem; color: var(--muted); }
 
-    section { padding: 48px 0; }
+    section { padding: 44px 0; }
     .sec-title { font-size: 1.7rem; font-weight: 700; margin-bottom: 8px; text-align: center; }
-    .sec-sub { color: var(--muted); text-align: center; margin-bottom: 32px; font-size: 0.96rem; }
+    .sec-sub { color: var(--muted); text-align: center; margin-bottom: 28px; font-size: 0.96rem; }
 
     .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .card {
@@ -81,13 +87,32 @@
     }
     code { background: rgba(255,255,255,0.09); padding: 2px 7px; border-radius: 6px; font-family: monospace; color: var(--accent); }
 
-    .search-box { max-width: 460px; margin: 0 auto 24px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin-bottom: 22px; }
+    .search-box { width: min(460px, 100%); }
     .search-box input {
       width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--card-border);
       background: rgba(255,255,255,0.06); color: var(--text); font-size: 0.95rem; outline: none;
     }
-    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-    .cat-item { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 14px 16px; }
+    .dl-panel {
+      margin-bottom: 20px; border-color: rgba(56,189,248,0.35);
+      background: linear-gradient(180deg, rgba(56,189,248,0.08), rgba(255,255,255,0.03));
+    }
+    .dl-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .cmd-chip {
+      padding: 6px 11px; border-radius: 9px; font-family: monospace; font-size: 0.84rem;
+      background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #bae6fd;
+      cursor: pointer; transition: 0.15s;
+    }
+    .cmd-chip:hover { background: rgba(56,189,248,0.26); }
+    .cmd-chip.copied { border-color: var(--ok); color: #a7f3d0; background: rgba(16,185,129,0.2); }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
+    .cat-item {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 14px 16px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .cat-item:hover { border-color: rgba(56,189,248,0.5); transform: translateY(-1px); }
     .cat-name { font-weight: 700; color: var(--accent); text-transform: uppercase; font-size: 0.86rem; margin-bottom: 4px; }
     .cat-desc { font-size: 0.86rem; color: var(--muted); }
 
@@ -121,9 +146,7 @@
       align-items: center; justify-content: center; min-width: 248px; min-height: 248px; margin: 14px auto;
     }
     #qrcode img, #qrcode canvas { display: block; max-width: 220px; max-height: 220px; }
-    .amt-highlight {
-      font-size: 1.65rem; font-weight: 800; color: var(--vip); letter-spacing: 0.5px; margin: 6px 0;
-    }
+    .amt-highlight { font-size: 1.65rem; font-weight: 800; color: var(--vip); letter-spacing: 0.5px; margin: 6px 0; }
     .warn-note {
       background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.35);
       color: #fde68a; font-size: 0.82rem; padding: 10px; border-radius: 10px; margin-top: 10px;
@@ -139,9 +162,14 @@
   <nav>
     <div class="container nav-inner">
       <div class="brand"><span class="brand-dot"></span> Noxis Bot</div>
+      <div class="nav-group">
+        <a class="nav-pill" href="/">Telemetry</a>
+        <a class="nav-pill" href="/NoxisBot">NoxisBot</a>
+        <a class="nav-pill active" href="/VANXONE">VANXONE</a>
+      </div>
       <div class="nav-links">
         <a href="#panduan">Panduan</a>
-        <a href="#fitur">32 Fitur</a>
+        <a href="#fitur">Fitur</a>
         <a href="#harga">Harga</a>
       </div>
     </div>
@@ -153,12 +181,13 @@
     <p>Unduh media tanpa watermark, buat stiker otomatis, tanya AI, mainkan RPG ekonomi, hingga jaga keamanan grup WhatsApp dalam satu perintah cepat.</p>
     <div class="hero-btns">
       <a class="btn btn-primary" href="https://wa.me/6285157082884?text=.menu" target="_blank">Chat Bot (.menu)</a>
+      <button class="btn btn-glass" type="button" onclick="focusDownloadCatalog()">Command .download</button>
       <a class="btn btn-glass" href="#harga">Aktivasi VIP / Premium</a>
     </div>
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-val" id="statPlugins">3.843+</div><div class="stat-lbl">Total Plugin Aktif</div></div>
+      <div class="stat-card"><div class="stat-val" id="statPlugins">43 Modul</div><div class="stat-lbl">Handler Aktif</div></div>
       <div class="stat-card"><div class="stat-val" id="statUsers">-</div><div class="stat-lbl">Pengguna Terdaftar</div></div>
-      <div class="stat-card"><div class="stat-val" id="statCmds">-</div><div class="stat-lbl">Perintah Diproses</div></div>
+      <div class="stat-card"><div class="stat-val" id="statCmds">-</div><div class="stat-lbl">Total Command</div></div>
       <div class="stat-card"><div class="stat-val">0.7s</div><div class="stat-lbl">Aktivasi QRIS Otomatis</div></div>
     </div>
   </header>
@@ -175,12 +204,12 @@
       <div class="card">
         <div class="step-num">2</div>
         <h3>Buka Daftar Perintah</h3>
-        <p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">Ketik <code>.menu</code> untuk melihat daftar kategori atau <code>.menu all</code> untuk seluruh command.</p>
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">Ketik <code>.menu</code> untuk melihat daftar kategori atau <code>.download</code> untuk melihat layanan unduh.</p>
       </div>
       <div class="card">
         <div class="step-num">3</div>
         <h3>Gunakan Prefix Titik (.)</h3>
-        <p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">Contoh: <code>.tiktok &lt;link&gt;</code>, <code>.s</code> (reply foto untuk stiker), atau <code>.ai &lt;pertanyaan&gt;</code>.</p>
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">Contoh: <code>.yt &lt;link/judul&gt;</code>, <code>.tiktok &lt;link&gt;</code>, atau <code>.ai &lt;pertanyaan&gt;</code>.</p>
       </div>
       <div class="card">
         <div class="step-num">4</div>
@@ -191,11 +220,27 @@
   </section>
 
   <section id="fitur" class="container">
-    <h2 class="sec-title">32 Kategori Fitur Lengkap</h2>
-    <p class="sec-sub">Cari kategori fitur yang tersedia di mesin Noxis Bot.</p>
-    <div class="search-box">
-      <input type="text" id="catSearch" placeholder="Cari kategori (misal: downloader, ai, sticker, rpg, group)..." />
+    <h2 class="sec-title">Katalog Fitur & Command Bot</h2>
+    <p class="sec-sub" id="catalogSub">Klik kategori atau cari <code>.download</code> / <code>.yt</code> untuk melihat daftar command yang tersedia.</p>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="text" id="catSearch" placeholder="Cari kategori atau command (misal: download, .yt, ytmp3, tiktok, ai)..." />
+      </div>
     </div>
+
+    <div class="card dl-panel" id="downloadPanel">
+      <div class="dl-header">
+        <div>
+          <strong style="color:var(--accent);font-size:1.05rem;">.download</strong>
+          <span style="color:var(--muted);font-size:0.88rem;margin-left:6px;" id="dlDesc">Unduh media dari berbagai platform sesuai handler aktif.</span>
+        </div>
+        <span style="font-size:0.78rem;color:var(--muted);" id="copyStatus">Klik command untuk menyalin</span>
+      </div>
+      <div class="chip-wrap" id="dlChips"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;" id="dlExamples"></div>
+    </div>
+
     <div class="cat-grid" id="catGrid"></div>
   </section>
 
@@ -238,7 +283,7 @@
           <ul class="feat-list">
             <li><b>Unlimited Limit Selamanya (Permanen)</b></li>
             <li>Tanpa perpanjangan bulanan</li>
-            <li>Akses seluruh 32 kategori + fitur baru</li>
+            <li>Akses seluruh kategori + fitur baru</li>
             <li>Badge VIP & aktivasi instan via QRIS</li>
           </ul>
         </div>
@@ -288,9 +333,9 @@
 
   <script>
     const API_BASE = "https://serveruptime.noxis.web.id";
-    const CATEGORIES = [
+    const FALLBACK_CATEGORIES = [
       ["ai", "ChatGPT, Gemini, ringkas teks, analisis gambar & asisten pintar."],
-      ["downloader", "Unduh TikTok tanpa watermark, YouTube MP3/MP4, IG, FB & Spotify."],
+      ["downloader", "Unduh TikTok tanpa watermark, YouTube MP3/MP4, IG, FB, CapCut & Spotify."],
       ["sticker", "Ubah foto/video jadi stiker WA otomatis, brat sticker & meme."],
       ["image", "Upscale HD/Remini, hapus background, filter & generator gambar."],
       ["video", "Kompres, potong, konversi & efek video langsung dari chat."],
@@ -323,22 +368,94 @@
       ["system", "Inti otomasi, auto-reset limit & sinkronisasi database."]
     ];
 
-    function renderCats(filter = "") {
+    const FALLBACK_DOWNLOAD = {
+      command: ".download",
+      description: "Unduh media dari berbagai platform sesuai handler aktif.",
+      items: [".yt", ".ytmp3", ".ytmp4", ".tiktok", ".ig", ".fb", ".capcut", ".spotify", ".terabox", ".mediafire", ".audio", ".cover"],
+      examples: [".download <url>", ".yt <url/judul>", ".ytmp3 <url>", ".ytmp4 <url>"]
+    };
+
+    let activeDownload = FALLBACK_DOWNLOAD;
+    let activeCategories = FALLBACK_CATEGORIES.map(([name, desc]) => ({ name, desc, commands: ["." + name] }));
+
+    function copyCmd(btn, text) {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      const status = document.getElementById("copyStatus");
+      if (status) status.textContent = `Disalin: ${text}`;
+      if (btn) {
+        btn.classList.add("copied");
+        setTimeout(() => btn.classList.remove("copied"), 900);
+      }
+    }
+
+    function renderDownloadPanel(filter = "") {
       const q = filter.trim().toLowerCase();
-      const grid = document.getElementById("catGrid");
-      grid.innerHTML = CATEGORIES
-        .filter(([n, d]) => !q || n.includes(q) || d.toLowerCase().includes(q))
-        .map(([n, d]) => `<div class="cat-item"><div class="cat-name">.${n}</div><div class="cat-desc">${d}</div></div>`)
+      const dl = activeDownload || FALLBACK_DOWNLOAD;
+      document.getElementById("dlDesc").textContent = dl.description || FALLBACK_DOWNLOAD.description;
+
+      const rawItems = (dl.items || []).map((it) => typeof it === "string" ? { cmd: it, desc: "" } : it);
+      const filtered = rawItems.filter((it) => !q || it.cmd.toLowerCase().includes(q) || (it.desc || "").toLowerCase().includes(q) || "download".includes(q));
+
+      document.getElementById("dlChips").innerHTML = filtered.length
+        ? filtered.map((it) => `<button type="button" class="cmd-chip" title="${(it.desc || it.cmd).replace(/"/g, "&quot;")}" onclick="copyCmd(this, '${it.cmd}')">${it.cmd}</button>`).join("")
+        : `<span style="color:var(--muted);font-size:0.85rem;">Tidak ada command downloader yang cocok.</span>`;
+
+      document.getElementById("dlExamples").innerHTML = (dl.examples || [])
+        .map((ex) => `<code style="font-size:0.8rem;">${ex}</code>`)
         .join("");
     }
-    document.getElementById("catSearch").addEventListener("input", (e) => renderCats(e.target.value));
-    renderCats();
 
-    fetch(`${API_BASE}/api/public/stats`).then(r => r.json()).then(d => {
+    function focusDownloadCatalog() {
+      const input = document.getElementById("catSearch");
+      input.value = "download";
+      renderCatalog("download");
+      document.getElementById("downloadPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function renderCatalog(filter = "") {
+      const q = filter.trim().toLowerCase();
+      renderDownloadPanel(q);
+      const grid = document.getElementById("catGrid");
+      const rows = activeCategories.filter((c) =>
+        !q ||
+        c.name.toLowerCase().includes(q) ||
+        c.desc.toLowerCase().includes(q) ||
+        (c.commands || []).some((cmd) => (typeof cmd === "string" ? cmd : cmd.cmd).toLowerCase().includes(q))
+      );
+      grid.innerHTML = rows.map((c) => {
+        const preview = (c.commands || []).slice(0, 4).map((cmd) => typeof cmd === "string" ? cmd : cmd.cmd).join(" ");
+        return `<div class="cat-item" onclick="document.getElementById('catSearch').value='${c.name}';renderCatalog('${c.name}');">
+          <div class="cat-name">.${c.name}</div>
+          <div class="cat-desc">${c.desc}</div>
+          ${preview ? `<div style="margin-top:8px;font-family:monospace;font-size:0.76rem;color:#cbd5e1;">${preview}</div>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    document.getElementById("catSearch").addEventListener("input", (e) => renderCatalog(e.target.value));
+    renderCatalog();
+
+    fetch(`${API_BASE}/api/public/stats`).then((r) => r.json()).then((d) => {
       if (d.ok) {
-        document.getElementById("statUsers").textContent = d.totalUsers.toLocaleString("id-ID");
-        document.getElementById("statCmds").textContent = d.totalCommands.toLocaleString("id-ID");
+        if (typeof d.totalUsers === "number") document.getElementById("statUsers").textContent = d.totalUsers.toLocaleString("id-ID");
+        if (typeof d.totalCommands === "number") document.getElementById("statCmds").textContent = d.totalCommands.toLocaleString("id-ID");
       }
+    }).catch(() => {});
+
+    fetch(`${API_BASE}/api/public/bot-commands`).then((r) => r.json()).then((d) => {
+      if (!d?.ok) return;
+      if (d.download) activeDownload = d.download;
+      if (typeof d.totalModules === "number") document.getElementById("statPlugins").textContent = `${d.totalModules} Modul`;
+      if (typeof d.totalCommands === "number") document.getElementById("statCmds").textContent = d.totalCommands.toLocaleString("id-ID");
+      if (Array.isArray(d.modules) && d.modules.length) {
+        activeCategories = d.modules.map((m) => ({
+          name: m.module,
+          desc: `Kategori ${m.category} (${(m.commands || []).length} command)`,
+          commands: m.commands || []
+        }));
+        document.getElementById("catalogSub").textContent = `Live dari Noxis-Bot (${d.totalModules} modul • ${d.totalCommands} command). Klik .download untuk melihat .yt, .ytmp3, .ytmp4, dll.`;
+      }
+      renderCatalog(document.getElementById("catSearch").value);
     }).catch(() => {});
 
     let selectedPkg = null;
@@ -367,12 +484,7 @@
       qrBox.innerHTML = "";
       if (typeof QRCode === "function") {
         try {
-          new QRCode(qrBox, {
-            text: payload,
-            width: 220,
-            height: 220,
-            correctLevel: QRCode.CorrectLevel.M
-          });
+          new QRCode(qrBox, { text: payload, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
           return;
         } catch {}
       }
